@@ -9,7 +9,6 @@ $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $pkg=Split-Path -Parent $PSScriptRoot
 $archiveHash='C1FAB26AD02EADF7CAE8C86E3C57D25F7DE0A432A8FBC2D1C1CC47684B6C2448'
-$url='https://github.com/AmiasB/BastardBonds-CN/releases/download/v1.1.6/BastardBonds_CN.zip'
 function Get-Hash($path){
     if(!(Test-Path -LiteralPath $path)){return ''}
     $f=Get-Item -LiteralPath $path -Force
@@ -76,21 +75,11 @@ function Copy-Saves($from,$to){
     }
 }
 function Get-CNTools {
-    $tool="$Game\BastardBonds_CN\cn_patch"
-    if($mode -eq 'cn' -and (Get-Hash "$tool\xdelta3.exe") -eq $m.tools.'xdelta3.exe'){
-        [IO.File]::Copy("$tool\xdelta3.exe","$stage\xdelta3.exe")
-        Confirm-Hash "$stage\xdelta3.exe" $m.tools.'xdelta3.exe'
-        return $stage
-    }
     $zip="$pkg\BastardBonds_CN.zip"
-    if(!(Test-Path -LiteralPath $zip)){
-        Write-Host '正在从 AmiasB 的 GitHub 下载简体中文补丁 v1.1.6（约 3 MB）…'
-        $zip="$stage\BastardBonds_CN.zip"
-        [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
-        try{Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip -TimeoutSec 90}
-        catch{throw "下载失败。请自行下载 $url 并放到安装脚本旁，保留文件名 BastardBonds_CN.zip。"}
+    Write-Host '正在校验随包附带的 AmiasB 简体中文补丁 v1.1.6…'
+    if((Get-Hash $zip) -ne $archiveHash){
+        throw '内置汉化包缺失或校验失败。请重新完整解压外层安装包，保留 Install.cmd 旁的 BastardBonds_CN.zip，不要再解压内层文件。'
     }
-    Confirm-Hash $zip $archiveHash
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip,"$stage\CN")
     $tool="$stage\CN\BastardBonds_CN\cn_patch"
@@ -248,6 +237,7 @@ try{
     Confirm-Hash "$Game\BB.exe" $m.game
     $data="$Game\BB_Data"
     $back="$data\BBQoL_backup"
+    # 1.0.1 only changes packaging. Keep the 1.0.0 backup layout and uninstall record.
     $active="$back\Release-1.0.0.txt"
     $main='Managed\Assembly-CSharp.dll'
     $audio='sharedassets0.assets'

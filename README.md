@@ -1,8 +1,8 @@
 # Bastard Bonds · 铁血佣兵团
 
-**BBQoL 1.0.0**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
+**BBQoL 1.0.1**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
 
-[**下载完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest/download/BBQoL-Windows-1.0.0.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
+[**下载离线完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/download/v1.0.1/BBQoL-Windows-1.0.1.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
 
 战斗时看清出手顺序，回营时并排比较装备，离开地图后还能查到漏开的箱子。想提高难度，可以单独打开铁血模式。
 
@@ -14,7 +14,9 @@
 2. **完整解压**下载的 ZIP，双击 `Install.cmd`。核对游戏目录后按回车。路径不对就输入 N，手动选择游戏的 `BB.exe`。安装器自动备份、合并补丁并校验文件。
 3. 看到“安装成功”后从 Steam 启动。标题画面进入「游戏选项」，底部能看到默认关闭的「铁血模式」。选择「读取存档」继续游玩。建议第一次存到空槽。
 
-使用 Windows 自带的 Windows PowerShell 5.1，无需额外安装开发工具。缺少汉化组件时，安装器从汉化作者的 GitHub 下载并核验约 3 MB 的原包。**离线安装**可提前将 [BastardBonds_CN.zip](https://github.com/AmiasB/BastardBonds-CN/releases/download/v1.1.6/BastardBonds_CN.zip) 原样放在 `Install.cmd` 旁，不要解压汉化包。安装器只访问该依赖的下载地址，不上传存档。
+**只解压外层 ZIP 一次。** 安装器使用 Windows 自带的 Windows PowerShell 5.1，自动校验并读取 `Install.cmd` 旁的 `BastardBonds_CN.zip`。请保留这个文件，无需单独解压或运行汉化补丁。游戏安装好后，安装 MOD 全程无需联网。
+
+本包附带 [AmiasB 简体中文补丁 v1.1.6](https://github.com/AmiasB/BastardBonds-CN/releases/tag/v1.1.6) 的原始压缩包，保留作者说明。汉化所用 Fusion Pixel 字体的许可见 [OFL.txt](OFL.txt)。v1.0.1 只更新安装包，已装 v1.0.0 的玩家无需重装，卸载与备份记录通用。
 
 ## 这版改了什么
 
