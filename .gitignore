@@ -1,0 +1,10 @@
+*.zip
+*.log
+*.bbk
+Save/
+BB_Data/
+BastardBonds_CN/
+*.exe
+Assembly-CSharp.dll
+Thumbs.db
+Desktop.ini
