@@ -91,16 +91,25 @@ function Apply-Diff($base,$delta,$dest,$expected) {
     if($LASTEXITCODE){throw "无法生成补丁文件。$dest"}
     Confirm-Hash $dest $expected
 }
+function Prepare-Core($source) {
+    $inputFile="$source\$main"
+    Confirm-Hash $inputFile $initial.$main
+    if($mode -eq 'plain'){
+        New-Folder "$stage\Base\Managed"
+        & "$tool\patcher.exe" $inputFile "$tool\BB_CN.dll" "$tool\literals.tsv" "$stage\Base\$main" "$data\Managed" | Out-Null
+        if($LASTEXITCODE){throw '汉化补丁处理失败。'}
+        $inputFile="$stage\Base\$main"
+        Confirm-Hash $inputFile $m.cn.$main
+    }
+    Apply-Diff $inputFile "$PSScriptRoot\Delta\core.vcdiff" "$ready\$main" $m.final.$main
+}
 function Prepare-Payload {
     $tool=Get-CNTools
+    Prepare-Core $data
     $baseDir=$data
     if($mode -eq 'plain'){
-        Write-Host '正在准备汉化程序、字体和帮助图…'
+        Write-Host '正在准备汉化字体和帮助图…'
         $baseDir="$stage\Base"
-        New-Folder "$baseDir\Managed"
-        & "$tool\patcher.exe" "$data\$main" "$tool\BB_CN.dll" "$tool\literals.tsv" "$baseDir\$main" "$data\Managed" | Out-Null
-        if($LASTEXITCODE){throw '汉化补丁处理失败。'}
-        Confirm-Hash "$baseDir\$main" $m.cn.$main
         Apply-Diff "$data\$audio" "$tool\font.vcdiff" "$baseDir\$audio" $m.cn.$audio
         foreach($num in 4,5){
             $n="sharedassets$num.assets"
@@ -110,7 +119,6 @@ function Prepare-Payload {
         [IO.Directory]::Move("$tool\dict","$baseDir\BB_CN")
     }
     Write-Host '正在合并界面、战斗、中文润色与音乐补丁…'
-    Apply-Diff "$baseDir\$main" "$PSScriptRoot\Delta\core.vcdiff" "$ready\$main" $m.final.$main
     Apply-Diff "$baseDir\$audio" "$PSScriptRoot\Delta\music.vcdiff" "$ready\$audio" $m.final.$audio
     foreach($n in $names){
         if($n.StartsWith('BB_CN\')){
@@ -143,7 +151,7 @@ function Restore-Original {
     foreach($n in $names){
         $now=Get-Hash "$data\$n"
         if($now -eq [string]$initial.$n){continue}
-        if($now -and $now -ne $m.final.$n){throw "存在其他版本或人工修改，已保留文件。请检查 $data\$n 及备份 $snapshot"}
+        if($now -and $now -ne $m.final.$n -and $now -ne $m.previous.$n){throw "存在其他版本或人工修改，已保留文件。请检查 $data\$n 及备份 $snapshot"}
         if($initial.$n){Confirm-Hash "$snapshot\Original\$n" $initial.$n}
         $restore+=@{name=$n;current=$now}
     }
@@ -157,6 +165,37 @@ function Restore-Original {
     }
     [IO.File]::Delete($active)
 }
+# Keep the first install's Original snapshot and marker for uninstall.
+function Update-Edition {
+    $tool=Get-CNTools
+    Confirm-Hash "$PSScriptRoot\Delta\core.vcdiff" $m.patch.'core.vcdiff'
+    New-Folder "$ready\Managed"
+    Confirm-Directory "$snapshot\Original\Managed"
+    Prepare-Core "$snapshot\Original"
+    [IO.File]::Copy("$PSScriptRoot\Files\$plugin","$ready\$plugin")
+    Confirm-Hash "$ready\$plugin" $m.final.$plugin
+    $copy="$snapshot\Update-$(Get-Date -Format 'yyyyMMdd-HHmmssfff')"
+    if(Test-Path -LiteralPath $copy){throw '升级备份目录已存在。'}
+    New-Folder "$copy\Managed"
+    foreach($n in $plugin,$main){
+        [IO.File]::Copy("$data\$n","$copy\$n")
+        Confirm-Hash "$copy\$n" $legacy.$n
+    }
+    Copy-Saves "$Game\Save" "$copy\GameSave"
+    Copy-Saves $SaveFolder "$copy\UserSave"
+    try{
+        foreach($n in $plugin,$main){Set-VerifiedFile "$ready\$n" "$data\$n" $legacy.$n $m.final.$n}
+        foreach($n in $names){Confirm-Hash "$data\$n" $m.final.$n}
+    }catch{
+        $failure=$_.Exception.Message
+        Write-Warning "升级未完成，正在回退到旧版。备份在 $copy"
+        foreach($n in $main,$plugin){
+            if((Get-Hash "$data\$n") -eq $m.final.$n){Set-VerifiedFile "$copy\$n" "$data\$n" $m.final.$n $legacy.$n}
+        }
+        throw $failure
+    }
+    Write-Host "升级成功。保留初次安装的卸载记录，本次备份在 $copy" -ForegroundColor Green
+}
 function Install-Edition {
     if(Test-Path -LiteralPath $active){
         [void](Get-Hash $active)
@@ -167,10 +206,15 @@ function Install-Edition {
         $snapshot="$back\$id"
         Confirm-Directory $snapshot
         Confirm-Directory "$snapshot\Original"
+        $plugin='Managed\BBQoL.dll'
+        $legacy=$m.previous
+        $old=(Get-Hash "$data\$main") -eq $legacy.$main
         if(!$Uninstall){
             foreach($n in $names){
-                if((Get-Hash "$data\$n") -ne $m.final.$n){throw '安装记录存在，但文件有变化。请先退出游戏并使用本包的卸载脚本还原。'}
+                $expected=if($old -and $legacy.$n){$legacy.$n}else{$m.final.$n}
+                Confirm-Hash "$data\$n" $expected
             }
+            if($old){Update-Edition;return}
             Write-Host '当前版本已安装，文件校验通过。' -ForegroundColor Green
             return
         }
@@ -226,18 +270,18 @@ function Install-Edition {
         throw $failure
     }
     Write-Host "安装成功。请从 Steam 启动游戏。备份在 $snapshot" -ForegroundColor Green
-    Write-Host '铁血模式默认关闭，可在标题画面的游戏选项底部开启。'
+    Write-Host '标题画面 → 游戏选项，右上角可切换头像，底部可开启铁血模式。'
 }
 try{
     Confirm-Closed
-    Confirm-Hash "$PSScriptRoot\Manifest.json" '4DB9B0F5DE8D892DB5443AB2B6937A2046E1CC5C3BD23EBE2EEA883485F47DFB'
+    Confirm-Hash "$PSScriptRoot\Manifest.json" 'BCCB48188DB511C2285535F6B15569F43D3E208B54B81E68AC4FB11CD9F53FC1'
     $m=Get-Content -LiteralPath "$PSScriptRoot\Manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
     if(!$Game){$Game=Find-GameFolder}
     $Game=(Get-Item -LiteralPath $Game).FullName
     Confirm-Hash "$Game\BB.exe" $m.game
     $data="$Game\BB_Data"
     $back="$data\BBQoL_backup"
-    # 1.0.1 only changes packaging. Keep the 1.0.0 backup layout and uninstall record.
+    # Record format shared with 1.0.x.
     $active="$back\Release-1.0.0.txt"
     $main='Managed\Assembly-CSharp.dll'
     $audio='sharedassets0.assets'
