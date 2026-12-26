@@ -219,7 +219,7 @@ function Install-Edition {
         Confirm-Directory "$snapshot\Original"
         $plugin='Managed\BBQoL.dll'
         if(!$Uninstall){
-            # v1.1.0 and v1.1.1 share the core. Only accept a known pair.
+            # Plugin-only updates share the core. Only accept a known pair.
             $coreHash=Get-Hash "$data\$main"
             $pluginHash=Get-Hash "$data\$plugin"
             $legacy=$m.previous|Where-Object {$_.($main) -eq $coreHash -and $_.($plugin) -eq $pluginHash}
@@ -287,7 +287,7 @@ function Install-Edition {
 }
 try{
     Confirm-Closed
-    Confirm-Hash "$PSScriptRoot\Manifest.json" '4D64D7075E4D7E9A1F8E8352840A23181E42D83B7980207CF29B3D1CE05FAB69'
+    Confirm-Hash "$PSScriptRoot\Manifest.json" '2D4C6DF901A93D1595E84148B9728D48AF14CF9CBF0830F146C9DD3EAB67EF8D'
     $m=Get-Content -LiteralPath "$PSScriptRoot\Manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
     if(!$Game){$Game=Find-GameFolder}
     $Game=(Get-Item -LiteralPath $Game).FullName
