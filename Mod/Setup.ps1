@@ -74,12 +74,16 @@ function Copy-Saves($from,$to){
         }
     }
 }
-function Get-CNTools {
+function Confirm-CNArchive {
     $zip="$pkg\BastardBonds_CN.zip"
     Write-Host '正在校验随包附带的 AmiasB 简体中文补丁 v1.1.6…'
     if((Get-Hash $zip) -ne $archiveHash){
         throw '内置汉化包缺失或校验失败。请重新完整解压外层安装包，保留 Install.cmd 旁的 BastardBonds_CN.zip，不要再解压内层文件。'
     }
+    return $zip
+}
+function Get-CNTools {
+    $zip=Confirm-CNArchive
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip,"$stage\CN")
     $tool="$stage\CN\BastardBonds_CN\cn_patch"
@@ -151,7 +155,7 @@ function Restore-Original {
     foreach($n in $names){
         $now=Get-Hash "$data\$n"
         if($now -eq [string]$initial.$n){continue}
-        if($now -and $now -ne $m.final.$n -and $now -ne $m.previous.$n){throw "存在其他版本或人工修改，已保留文件。请检查 $data\$n 及备份 $snapshot"}
+        if($now -and $now -ne $m.final.$n -and $now -notin $m.previous.$n){throw "存在其他版本或人工修改，已保留文件。请检查 $data\$n 及备份 $snapshot"}
         if($initial.$n){Confirm-Hash "$snapshot\Original\$n" $initial.$n}
         $restore+=@{name=$n;current=$now}
     }
@@ -167,11 +171,17 @@ function Restore-Original {
 }
 # Keep the first install's Original snapshot and marker for uninstall.
 function Update-Edition {
-    $tool=Get-CNTools
-    Confirm-Hash "$PSScriptRoot\Delta\core.vcdiff" $m.patch.'core.vcdiff'
     New-Folder "$ready\Managed"
-    Confirm-Directory "$snapshot\Original\Managed"
-    Prepare-Core "$snapshot\Original"
+    $changed=@($plugin)
+    if($legacy.$main -ne $m.final.$main){
+        $changed+=$main
+        $tool=Get-CNTools
+        Confirm-Hash "$PSScriptRoot\Delta\core.vcdiff" $m.patch.'core.vcdiff'
+        Confirm-Directory "$snapshot\Original\Managed"
+        Prepare-Core "$snapshot\Original"
+    }else{
+        [void](Confirm-CNArchive)
+    }
     [IO.File]::Copy("$PSScriptRoot\Files\$plugin","$ready\$plugin")
     Confirm-Hash "$ready\$plugin" $m.final.$plugin
     $copy="$snapshot\Update-$(Get-Date -Format 'yyyyMMdd-HHmmssfff')"
@@ -184,12 +194,13 @@ function Update-Edition {
     Copy-Saves "$Game\Save" "$copy\GameSave"
     Copy-Saves $SaveFolder "$copy\UserSave"
     try{
-        foreach($n in $plugin,$main){Set-VerifiedFile "$ready\$n" "$data\$n" $legacy.$n $m.final.$n}
+        foreach($n in $changed){Set-VerifiedFile "$ready\$n" "$data\$n" $legacy.$n $m.final.$n}
         foreach($n in $names){Confirm-Hash "$data\$n" $m.final.$n}
     }catch{
         $failure=$_.Exception.Message
         Write-Warning "升级未完成，正在回退到旧版。备份在 $copy"
-        foreach($n in $main,$plugin){
+        [array]::Reverse($changed)
+        foreach($n in $changed){
             if((Get-Hash "$data\$n") -eq $m.final.$n){Set-VerifiedFile "$copy\$n" "$data\$n" $m.final.$n $legacy.$n}
         }
         throw $failure
@@ -207,14 +218,16 @@ function Install-Edition {
         Confirm-Directory $snapshot
         Confirm-Directory "$snapshot\Original"
         $plugin='Managed\BBQoL.dll'
-        $legacy=$m.previous
-        $old=(Get-Hash "$data\$main") -eq $legacy.$main
         if(!$Uninstall){
+            # v1.1.0 and v1.1.1 share the core. Only accept a known pair.
+            $coreHash=Get-Hash "$data\$main"
+            $pluginHash=Get-Hash "$data\$plugin"
+            $legacy=$m.previous|Where-Object {$_.($main) -eq $coreHash -and $_.($plugin) -eq $pluginHash}
             foreach($n in $names){
-                $expected=if($old -and $legacy.$n){$legacy.$n}else{$m.final.$n}
+                $expected=if($legacy -and $legacy.$n){$legacy.$n}else{$m.final.$n}
                 Confirm-Hash "$data\$n" $expected
             }
-            if($old){Update-Edition;return}
+            if($legacy){Update-Edition;return}
             Write-Host '当前版本已安装，文件校验通过。' -ForegroundColor Green
             return
         }
@@ -274,7 +287,7 @@ function Install-Edition {
 }
 try{
     Confirm-Closed
-    Confirm-Hash "$PSScriptRoot\Manifest.json" 'BCCB48188DB511C2285535F6B15569F43D3E208B54B81E68AC4FB11CD9F53FC1'
+    Confirm-Hash "$PSScriptRoot\Manifest.json" '6E309AF9622D78338AB897FCE02EAB25C7740A416675ECCADDC31B1CDD6ECAA0'
     $m=Get-Content -LiteralPath "$PSScriptRoot\Manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
     if(!$Game){$Game=Find-GameFolder}
     $Game=(Get-Item -LiteralPath $Game).FullName

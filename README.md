@@ -1,8 +1,8 @@
 # Bastard Bonds · 铁血佣兵团
 
-**BBQoL 1.1.0**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
+**BBQoL 1.1.1**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
 
-[**下载离线完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/download/v1.1.0/BBQoL-Windows-1.1.0.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
+[**下载离线完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/download/v1.1.1/BBQoL-Windows-1.1.1.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
 
 战斗时看清出手顺序，回营时并排比较装备，离开地图后还能查到漏开的箱子。想提高难度，可以单独打开铁血模式。
 
@@ -16,13 +16,19 @@
 
 **只解压外层 ZIP 一次。** 安装器使用 Windows 自带的 Windows PowerShell 5.1，自动校验并读取 `Install.cmd` 旁的 `BastardBonds_CN.zip`。请保留这个文件，无需单独解压或运行汉化补丁。游戏安装好后，安装 MOD 全程无需联网。
 
-本包附带 [AmiasB 简体中文补丁 v1.1.6](https://github.com/AmiasB/BastardBonds-CN/releases/tag/v1.1.6) 的原始压缩包，保留作者说明。汉化所用 Fusion Pixel 字体的许可见 [OFL.txt](OFL.txt)。已装 v1.0.0 或 v1.0.1 的玩家可直接运行新版 Install.cmd 升级。安装器会备份旧版和当前进度，保留首次安装时的还原文件。升级后请用新版 Uninstall.cmd 卸载。
+本包附带 [AmiasB 简体中文补丁 v1.1.6](https://github.com/AmiasB/BastardBonds-CN/releases/tag/v1.1.6) 的原始压缩包，保留作者说明。汉化所用 Fusion Pixel 字体的许可见 [OFL.txt](OFL.txt)。已装 v1.0.0、v1.0.1 或 v1.1.0 的玩家可以直接运行新版 Install.cmd 升级，无需先卸载。安装器会备份旧版和当前进度，保留首次安装时的还原文件。升级后请用新版 Uninstall.cmd 卸载。
 
-## 1.1.0 更新
+## 1.1.1 更新
+
+修复「原像素」头像中部分队员看起来过小的问题。探索和战斗底栏、F9 旧版底栏、编队、名册和配装页都会忽略图像四周的透明留白。人物保持原有比例，过宽的形象会从两侧居中裁切。营火 CG 和美化版头像不变。
+
+从 v1.1.0 升级只替换插件，保留原有头像设置和存档。
+
+## 头像与营地界面
 
 标题画面 →「游戏选项」→ 右上角「头像样式」。点选后立即记住，下次进入游戏仍然生效，同一台电脑上该用户的所有存档共用。
 
-「原像素」显示游戏里的像素人物。「营火 CG」恢复早期参照营火插图绘制的 21 张大头像，其他角色沿用现有头像。「美化版」是默认选项，采用后来修订的近正面头像。
+「原像素」按人物的可见高度对齐，同一排队员的脚底齐平。地图上的人物大小保持原样。「营火 CG」恢复早期参照营火插图绘制的 21 张大头像，其他角色沿用现有头像。「美化版」是默认选项，采用后来修订的近正面头像。
 
 ![游戏选项右上角的三种头像样式](Screenshots/options.png)
 
