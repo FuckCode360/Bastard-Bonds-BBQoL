@@ -287,7 +287,7 @@ function Install-Edition {
 }
 try{
     Confirm-Closed
-    Confirm-Hash "$PSScriptRoot\Manifest.json" '6E309AF9622D78338AB897FCE02EAB25C7740A416675ECCADDC31B1CDD6ECAA0'
+    Confirm-Hash "$PSScriptRoot\Manifest.json" '4D64D7075E4D7E9A1F8E8352840A23181E42D83B7980207CF29B3D1CE05FAB69'
     $m=Get-Content -LiteralPath "$PSScriptRoot\Manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
     if(!$Game){$Game=Find-GameFolder}
     $Game=(Get-Item -LiteralPath $Game).FullName
