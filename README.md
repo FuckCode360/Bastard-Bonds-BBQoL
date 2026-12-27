@@ -1,8 +1,8 @@
 # Bastard Bonds · 铁血佣兵团
 
-**BBQoL 1.2.1**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
+**BBQoL 1.3.0**　｜　Windows · Steam 1.2.9　｜　简体中文　｜　兼容已有存档
 
-[**下载离线完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/download/v1.2.1/BBQoL-Windows-1.2.1.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
+[**下载离线完整安装包**](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/download/v1.3.0/BBQoL-Windows-1.3.0.zip)　·　[全部功能与操作](Guide.md)　·　[版本与校验值](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/releases/latest)　·　[反馈问题](https://github.com/FuckCode360/Bastard-Bonds-BBQoL/issues)
 
 战斗时看清出手顺序，回营时并排比较装备，离开地图后还能查到漏开的箱子。想提高难度，可以单独打开铁血模式。
 
@@ -16,13 +16,19 @@
 
 **只解压外层 ZIP 一次。** 安装器使用 Windows 自带的 Windows PowerShell 5.1，自动校验并读取 `Install.cmd` 旁的 `BastardBonds_CN.zip`。请保留这个文件，无需单独解压或运行汉化补丁。游戏安装好后，安装 MOD 全程无需联网。
 
-本包附带 [AmiasB 简体中文补丁 v1.1.6](https://github.com/AmiasB/BastardBonds-CN/releases/tag/v1.1.6) 的原始压缩包，保留作者说明。汉化所用 Fusion Pixel 字体的许可见 [OFL.txt](OFL.txt)。已装 v1.0.0、v1.0.1、v1.1.0、v1.1.1 或 v1.2.0 的玩家可以直接运行新版 Install.cmd 升级，无需先卸载。安装器会备份旧版和当前进度，保留首次安装时的还原文件。升级后请用新版 Uninstall.cmd 卸载。
+本包附带 [AmiasB 简体中文补丁 v1.1.6](https://github.com/AmiasB/BastardBonds-CN/releases/tag/v1.1.6) 的原始压缩包，保留作者说明。汉化所用 Fusion Pixel 字体的许可见 [OFL.txt](OFL.txt)。已装 v1.0.0、v1.0.1、v1.1.0、v1.1.1、v1.2.0 或 v1.2.1 的玩家可以直接运行新版 Install.cmd 升级，无需先卸载。安装器会备份旧版和当前进度，保留首次安装时的还原文件。升级后请用新版 Uninstall.cmd 卸载。
+
+## 1.3.0 更新 · 自定义头像
+
+想给 Byrne 换张脸，又想保留地图上的像素小人？退出游戏，把图片放到游戏目录下的 BB_Data\CustomPortraits\Byrne.png，再启动游戏就行。三档头像都支持。移走图片再重启，就能换回原来的样式。
+
+推荐 108 × 108 或更大的正方形 PNG。文件夹在安装或升级时自动创建，卸载时保留。详见[自定义头像步骤](Guide.md#自定义头像)和[编号与角色原名对照表](Portraits.txt)。
 
 ## 1.2.1 更新 · 修复大地图编队
 
 修复了在「队伍」里点一次却选中两人、刚加入就自动离队，以及队员跳过空位的问题。现在点一张留守队员卡片，只会让这名队员加入第一个空位。第 3、4 位都空着时，先填第 3 位。
 
-从 v1.2.0 升级只替换 BBQoL.dll，保留存档、头像和音乐设置。
+从 v1.2.0 或 v1.2.1 升级到 v1.3.0 只替换 BBQoL.dll，保留存档、头像和音乐设置。
 
 ## 分场景选择音乐
 

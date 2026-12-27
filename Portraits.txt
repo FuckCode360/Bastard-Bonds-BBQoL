@@ -1,0 +1,294 @@
+﻿BBQoL 1.3.0　头像编号与角色原名
+
+给谁换头像，就用谁的名字。比如给 Byrne 换图，请放到游戏目录下的
+BB_Data\CustomPortraits\Byrne.png
+完整退出游戏再启动。文件名不用写编号，英文大小写都可以，名字中的空格要保留。
+随机队友和自建角色请用队友名册里本人的名字。即使没列在表中，也可以换图。
+推荐 108 × 108 或更大的正方形 PNG。每边最多 2048 像素，文件最大 8 MiB。
+
+下表供查阅内置头像包。按 Ctrl + F 搜索原名即可。表中含后期角色与敌人名称。
+同一行可能有别名、剧情造型或职业，表示它们共用内置图。自定义图片只匹配同名者。
+括号中的种族用于区分职业。没有固定名称的格子可按实际队员姓名换图。
+
+编号    角色原名 / 模板 / 关联记录
+000     Cod
+001     Wisaka / Wisaka Playing
+002     Captain Logus / Logus / Logus AndPeregrine / Logus Sit / Logus Stand / Traitor
+003     Borfalgor / Borfalgor Event / Skulk
+004     Pastor / Pastor Nikolai
+005     Glamig Uncursed / Queen Glamig
+006     Beauregard / Beauregard Frozen / Beauregard Nude / Captain
+007     Bato / Bato Down / Bato Nude / Poacher
+008     Infiltrator / Rangda / Rangda Sit / RangdaE
+009     Barrod / Demon Lord / Demon Lord Barrod / Lord Barrod
+010     Ciz / Executioner
+011     Archivist / Boulder
+012     Agmago / Destruction
+013     Gatekeeper / Hup
+014     Bruiser / Grant / Grant Aroused / Grant Event / Grant Event W
+015     Byrne / Neonate
+016     Greave / Greave Nude / Greave Shirtless / Soldier
+017     Borgnina / Crusader
+018     Peregrine / Peregrine Sit / Peregrine Stand
+019     Charlatan / Shapiro / Shapiro Nude / Shapiro Wisp
+020     Moria / Moria Stand / MoriaE / Murderer
+021     Rosaline / Rosaline Relaxed / Vagrant
+022     Nazar / Nazar Event Sit / Nazar Event Stand / NazarE / Scapegoat
+023     Kirilo / Kirilo Nude / Vigilante
+024     Madman / Vankan / Vankan Nude
+025     Leftie / Leftie Event / Leftie Event Nude / Misanthropist
+026     Reanimated Guard
+027     Demon / Zantanak
+028     Frico
+029     Conspirator / Greening
+030     Dude / Paul / Paul Cliff / Paul Nude / PaulwBato
+031     Steelweaver
+032     Baba
+033     Wendigo
+034     Manaha
+035     Slime
+036     Mould
+037     Homunculus / Mannequin B
+038     Idle Shapeshifter / Lurking Shapeshifter / Shapeshifter
+039     Banshee / Glamig
+040     Llorona
+041     Lurking Troll / Troll
+042     Jotunn
+043     Hayill Werewolf / Lurking Werewolf / Werewolf
+044     Gevaudan / Hayill Gevaudan
+045     Ratling
+046     Moonrat
+047     Fresh Zombie / Lurking Fresh Zombie
+048     Lurking Zombie / Static Zombie / Zombie
+049     Lilith
+050     Medusa / Nomadic Medusa
+051     Idle Monolith / Mannequin A / Monolith
+052     Acrolith / Static Acrolith
+053     Barrod's Overlord / Keysmith / Overlord
+054     Barrod's Netherlord / Lurking Boss Netherlord / Netherlord
+055     Barrod's Incubus / Incubus / Lurking Incubus / Summoned Incubus
+056     Barrod's Ignigon / Ignigon / Lurking Boss Ignigon / Lurking Ignigon
+057     Event Hag / Hag
+058     Crone
+059     Pumphouse Siren / Siren / Slavering Celebrant
+060     Witch
+061     Barrod's Rakshasa / Lurking Rakshasa Boss / Rakshasa
+062     Lammasu
+063     Boss Flesh Golem / Flesh Golem / Toll Collector
+064     Clay Golem
+065     Derp Oni / Friendly Oni / Oni
+066     Lurking Boss Youma / Youma
+067     Sasquatch / Testquatch
+068     Testquatch2 / Yeti
+069     Friendly Skeleton / Lurking Boss Skeleton / Lurking Skeleton / Skeleton
+070     Draugr / Lurking Draugr / Static Draugr
+071     Gnoll
+072     Crinos / Crinos Event / Hayill Crinos
+073     Gob Event A / Goblin / Goblin Rogue / Treasure Goblin
+074     Troglodyte Rogue
+075     Gob Event B / Gob Event Boss / Goblin Fighter / Lurking Goblin Fighter
+076     Troglodyte Fighter
+077     Gob Event C / Goblin Mage / Lurking Goblin Mage
+078     Troglodyte Mage
+079     Barrod's Imp / Imp / Lurking Imp
+080     Barrod's Fiend / Fiend / Lurking Fiend
+081     Barrod's Succubus / Delirious Celebrant / Pumphouse Succubus / Succubus
+082     Lilim / Sister Solitaire
+083     Friendly Minotaur / Minotaur
+084     Asterion
+085     Barrod's Ifreet / Ifreet / Lurking Ifreet
+086     Ashlord / Barrod's Ashlord
+087     Bathing Saurian / Saurian / Saurian Torchbearer / Static Saurian
+088     Bathing Draconian / Draconian
+089     Djinn
+090     Shaitan / Summoned Shaitan
+091     Lurking Mummy / Mummy
+092     Pharoah
+093     Cyclops
+094     Hagen
+095     Lurking Wraith / Wraith
+096     Lurking Revenant / Revenant
+097     Arthrotan
+098     Chactotan
+099     Harpy / Lurking Harpy
+100     Fury / Lurking Fury
+101     Lurking Wisp / Wisp
+102     Ectoplast / Summoned Ectoplast
+103     Boggart
+104     Kobold / Lurking Kobold
+105     Alpha / Alpha Barkeep / Arena Master / Grae / Hayill Alpha / Host
+106     Patriarch
+107     Morlock
+108     Barrod's Bogeyman / Bogeyman / Celebrant Guard / Summoned Bogeyman
+109     Lurking Utlunta / Utlunta
+110     Barrod's Jorogumo / Courtier Jorogumo / Jorogumo / Lurking Jorogumo / Lurking Ringleader / Marsaven Mystic / Mystic / Pumphouse Jorogumo / Ringleader / Ringleader E.
+111     Lurking Pygmy / Pygmy / Pygmy Doorman
+112     Bantam / Lurking Bantam
+113     Grendel
+114     Barrod's Typhon / Typhon
+115     Friendly Lamia / Lamia / Lurking Lamia
+116     Gorgon / Lurking Gorgon
+117     Ghost / Lurking Ghost / Potential Ghost
+118     AA_Insecure / Ghost Host / Lurking Phantom / Phantom
+119     Grotesque
+120     Barrod's Gargoyle / Gargoyle
+121     Barrod's Butcher / Butcher
+122     Corpugon / Lurk Boss Corpugon / Lurking Boss Corpugon
+123     Dullahan / Lingering Ghost / Lurking Dullahan
+124     Lantern Wight
+125     Entranced Spriggan / Lurking Spriggan / Spriggan
+126     Dryad / Weeping Dryad
+127     Ettin / Pumphouse Ettin / Pumphouse Guard
+128     Static Titan / Titan / Titan Guard
+129     Gremlin
+130     Lurking Sahaguin / Sahaguin / Sahaguin Grotto Boss / Static Sahaguin
+131     Boss Vampire / Courtier Vampire / Vampire / Vampire Guard / Vampire Thrall Lord
+132     Nosferatu
+133     Lurking Myconid / Myconid / Static Myconid
+134     Matsutaka / Static Matsutaka
+135     Hayill Guardsman / Hayill Lonely Wildman / Hayill Wildman / Static Wildman / Wildman
+136     Hayill Barkeep / Hayill Savage / Peaceful Savage / Savage / Static Savage
+137     Barrod's Thrall / Celebrant Thrall / Evans Enthralled / Lurking Thrall / Mannequin / Pastor Evans / Static Thrall / Thrall / Thrall E.
+138     Lurking Mohrg / Mohrg
+139     Surrogate
+140     Lurking Skinchanger / Skinchanger
+141     Direwolf / Lurking Direwolf / Starved Wolf
+142     Worg
+143     Sphinx
+144     Shisaa
+145     Direpottamus
+146     Behemoth
+147     Cerberus
+148     Orthros
+149     Dungeon Guard / Dungeon Prison Guard / Plague Guard / Stocks Guard
+150     Plague Officer / Stocks Officer
+151     无固定名称
+152     Shady Merchant / Smuggler / Zias Merchant
+153     Book Keeper / Hayill Trader / Mannequin D / Pumphouse Patriarch / Trader / Waylaid Trader
+154     Marsaven Guard / Trapper
+155     Hunter
+156     Farmer / Marsaven Supplier / Pumphouse Farmer / Supplier
+157     Rancher
+158     Survivalist
+159     Local / Marsaven Local / Silent Stranger / Waylaid Worker / Worker
+160     Bystander / Labourer / Pumphouse Labourer
+161     Craftsman / Grandmother / Marsaven Resident / Resident
+162     Boss Bandit / Pirate / Scallywag
+163     Nun / Stillwind Sister
+164     Herbalist
+165     Healer
+166     Medic
+167     Druid
+168     Doctor / Greenback Medic / Plague Doctor / Medic (Human)
+169     Lug / Pumphouse Lug / Porter (Orc)
+170     Porter / Pumphouse Porter
+171     Courier / Pumphouse Courier / Waylaid Courier
+172     Manservant
+173     Aide
+174     Marsaven Masseur / Masseur / Strongman
+175     Highwayman / Locksmith / Lurking Ruffian / Pumphouse Bouncer / Pumphouse Rogue / Ruffian / Ruffian E. / Static Highwayman / Terrified Highwayman
+176     Burglar
+177     Denizen / Marsaven Denizen / Mountebank / Pumphouse Mountebank
+178     Denmother / Hostess / Marsaven Hostess / Pumphouse Denmother
+179     Barkeep / Cafe Owner / Hedgefort Cafe Owner / Pumphouse Barkeep / Waylaid Traveler
+180     Provisioner / Pumphouse Provisioner
+181     Blacksmith / Pumphouse Blacksmith
+182     Eccentric Smith / Metallurgist / Smith
+183     Forgemaster
+184     Arbiter / Courtier Arbiter / Lurking Arbiter / Male Arena Spectator
+185     Auditor / Courtier Auditor / Orcish Arena Spectator
+186     Courtier Debutante / Debutante / Female Arena Spectator / Lost Noblewoman / Mannequin C / Noblewoman / Pumphouse Madame / Pumphouse Proprietor
+187     Centaur Spearman / Wandering Centaur
+188     Centaur Archer / Static Centaur Archer
+189     Blablabla / Humbaba
+190     Gigajack
+191     Boss Fire Exarch / Fire Exarch / Lurking Boss Fire Exarch
+192     Lurking Boss Stormwitch / Stormwitch
+193     Boss Hydra / Hydra / Lurking Boss Hydra / Lurking Hydra
+194     Aesthedra / Lord Aesthedra
+195     Lurking Manticore / Manticore
+196     Chimaera
+197     Lurking Primordial Ooze / Primordial Ooze
+198     Boneslime / Lurking Boneslime
+199     Whelk
+200     Hermit / Scavenging Hermit
+201     Boss Steel Exarch / Steel Exarch
+202     Iron Golem / Static Iron Golem
+203     Landshark
+204     Nidhogg
+205     Demon Creep / Lurking Demon Creep
+206     Bile Exarch / Lurking Bile Exarch / Zosark
+207     Baelor / Barrod's Baelor / Lurking Baelor / Lurking Boss Baelor / Lurking Boss Baelor Naked
+208     Actaeon / Barrod's Actaeon / Lurking Actaeon
+209     Ogre / Ogre Boss
+210     Fomorian
+211     Bugbear
+212     Gigas
+213     Wyvern
+214     Wyrm
+215     Ice Exarch / Lurking Boss Ice Exarch
+216     Mammoth
+217     Dragon / Matthaxus / Root Eater
+218     Drake
+219     Direbear / Old Direbear
+220     Diretiger
+221     Blade Spider
+222     Arachne
+223     Aurochs
+224     Catoblepas
+225     Direcrab
+226     Emperor Crab
+227     Lurking Mimic / Mimic
+228     Lurking Noble Mimic / Noble Mimic
+229     Coil / Leviathan / Leviathan Arm A / Leviathan Arm B / Leviathan Arm C / Leviathan Arm D / Leviathan Coil Large A / Leviathan Coil Large B / Leviathan Coil Small A / Leviathan Coil Small B / Lord Leviathan
+230     Leatherworker
+231     Greenback Trader / Trader (Human)
+232     Greenback Blacksmith
+233     Almar
+234     Astrum
+235     Basil
+236     Beatrice
+237     Draconian Guard
+238     Cardain
+239     Cayman
+240     Defendant
+241     Eloise
+242     Gaius
+243     Gamagar
+244     Gurgas
+245     Iris
+246     Juanita
+247     Krum
+248     Lagway
+249     Pumphouse Forgemaster
+250     Lancelot
+251     Marduk
+252     Mercy
+253     Nadan
+254     Greenback Pirate / Reinhardt / Pirate (Human)
+255     Robyn
+256     Saurian Guard
+257     Trent
+258     Umber
+259     Vanessa
+260     Wyatt
+261     Akycha
+262     Kilalurak
+263     Greenback Manservant / Manservant (Human)
+264     Hedgefort Tactician / Tactician
+265     Brax
+266     Seger
+267     Lalend
+268     Hedgefort Strategist / Strategist
+269     Greenback Herbalist / Herbalist (Human)
+270     Greenback Porter
+271     Marsaven Healer / Healer (Orc)
+272     Greenback Labourer / Labourer (Human)
+273     Anchor A / Anchor B / Divine Anchor
+274     Captain Arris
+275     King Jareth
+276     Rakanratep
+277     Magister Lord Josiah
+278     Mother Guthrie
+279     Blue Paul
+280     Hayill Patriarch

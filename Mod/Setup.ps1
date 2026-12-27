@@ -287,7 +287,7 @@ function Install-Edition {
 }
 try{
     Confirm-Closed
-    Confirm-Hash "$PSScriptRoot\Manifest.json" '2D4C6DF901A93D1595E84148B9728D48AF14CF9CBF0830F146C9DD3EAB67EF8D'
+    Confirm-Hash "$PSScriptRoot\Manifest.json" '82A7D311200B49A2CD31AFD24B0D04104E5001DBDE74001D3961643FE753509E'
     $m=Get-Content -LiteralPath "$PSScriptRoot\Manifest.json" -Raw -Encoding UTF8|ConvertFrom-Json
     if(!$Game){$Game=Find-GameFolder}
     $Game=(Get-Item -LiteralPath $Game).FullName
@@ -305,7 +305,14 @@ try{
     New-Folder $stage
     try{
         $ready="$stage\Ready"
+        if(!$Uninstall){Confirm-Directory "$data\CustomPortraits"}
         Install-Edition
+        if(!$Uninstall){
+            try{
+                New-Folder "$data\CustomPortraits"
+                Write-Host "自定义头像可放在 $data\CustomPortraits，例如 Byrne.png。重启游戏后生效。"
+            }catch{Write-Warning "请自行在 BB_Data 下创建 CustomPortraits 文件夹。$($_.Exception.Message)"}
+        }
     }finally{
         if((Get-Item -LiteralPath $stage).Parent.FullName -eq $data -and (Split-Path $stage -Leaf) -match '^BBQoL-setup-[a-f0-9]{32}$'){
             Confirm-Directory $stage
